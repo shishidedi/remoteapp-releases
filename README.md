@@ -4,7 +4,7 @@ RemoteApp 提供 Windows 双向远控、双栏文件管理，以及基于 Moonli
 
 ## 下载与部署
 
-进入 Releases，选择最新正式版本。同页 `SHA256SUMS.txt` 覆盖所有安装 ZIP。
+进入 Releases，Windows 选择最新正式版本。同页 `SHA256SUMS.txt` 覆盖该页安装 ZIP。Android、Apple 和 macOS 原生客户端安装包目前位于 `v0.7.41` 发布页。
 
 | 使用场景 | 下载文件 |
 |---|---|
@@ -22,8 +22,8 @@ Windows 完整包附带运行组件、安装器、源码和部署说明。首次
 
 ## 功能与要求
 
-- Windows 提供内嵌串流、控制中心、全屏快捷键、画质与声音规则、HDR、自适应码率和屏幕参数恢复。
-- Windows 提供双栏文件管理、双向传输、进度、速率及剩余时间，管理通道使用同账号 Tailscale。
+- Windows 提供内嵌串流、控制中心、全屏快捷键、画质与声音规则、HDR、自适应码率和屏幕参数恢复。设备延迟跟随所选线路，串流统计显示 Tailscale 直连 / DERP / 对等中继，Radmin 连接类型当前标记未知。
+- Windows 提供双栏文件管理、双向传输、进度、速率及剩余时间。文件数据跟随选择的 Tailscale / Radmin 线路，自动身份验证使用同账号 Tailscale。启用 Radmin 文件传输时双方更新至 0.7.42，并在文件页配置传输防火墙。
 - 支持独立多屏、临时协助、隐私与失联保护、跨线路恢复、PowerShell 命令会话、TCP 映射和共享批注。详细条件与限制见包内 `FEATURE_GAPS.md`。
 - 可手动启用停止服务和 APP 退出后的后台恢复。
 - 原生跨平台客户端提供配对、串流与输入。移动端增加无线扩展屏入口，电脑端需兼容 Foundation、Zako 驱动和同账号 Tailscale 管理通道。
