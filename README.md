@@ -1,26 +1,32 @@
 # RemoteApp
 
-Windows x64 双向远程桌面控制 APP，组合 Sunshine、Moonlight 及 Tailscale 或 Radmin VPN。
+RemoteApp 提供 Windows 双向远控、双栏文件管理，以及基于 Moonlight 的 macOS、Android、iOS 和 TV 原生串流客户端。本仓库公开提供安装包和更新资产，源码及第三方许可随对应交付包提供。
 
-## 下载和首次使用
+## 下载与部署
 
-进入本仓库 Releases，选择最新正式版本的 `RemoteApp-<版本>-win-x64-full.zip`，用同页 SHA256SUMS.txt 核对哈希后完整解压，运行 RemoteApp.exe。
+进入 Releases，选择最新正式版本。同页 `SHA256SUMS.txt` 覆盖所有安装 ZIP。
 
-APP 自带 .NET 运行时。第三方软件通过 APP 内的官方下载按钮或包内 README.md 提供的链接安装。两端准备 Sunshine、Moonlight 及所需 VPN，完成组网、Sunshine 账号设置及 PIN 配对。
-
-| 组件 | 官方下载 |
+| 使用场景 | 下载文件 |
 |---|---|
-| Sunshine | https://github.com/SunshineStream/Sunshine/releases/latest |
-| Moonlight | https://github.com/moonlight-stream/moonlight-qt/releases/latest |
-| Tailscale | https://tailscale.com/download/windows |
-| Radmin VPN | https://www.radmin-vpn.com/ |
-| VC++ x64 运行库 | https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist |
+| Windows 首次部署 | `RemoteApp-<版本>-win-x64-full.zip` |
+| Windows 已有安装 | 软件内检查更新，或下载 `win-x64-update.zip` |
+| 匹配旧版增量升级 | `win-x64-delta-from-<旧版本>.zip` |
+| Android 手机、平板与 Android TV | `RemoteApp-<版本>-Android-TV.zip` |
+| iPhone、iPad | `RemoteApp-<版本>-iOS-iPadOS.zip` |
+| Apple TV | `RemoteApp-<版本>-Apple-TV.zip` |
+| macOS | `RemoteApp-<版本>-macOS.zip` |
 
-## 功能与更新
+Windows 完整包附带运行组件、安装器、源码和部署说明。首次部署解压后阅读 `B_CODEX_PROMPT.md` 与 `DEPLOYMENT_GUIDE.md`，完成 Foundation、VPN、所需驱动和首次配对。APP 自带 .NET 运行时。
 
-- Tailscale、Radmin VPN、自动选择与手动切换重连四种串流模式。
-- APP 内串流参数保存及独立 Moonlight 设置入口。
-- 文件传输使用 Tailscale Taildrop，沿用既有同账号设备模式。
-- 匿名检查及下载更新，无需 GitHub 登录或访问邀请。启动时及运行期间每 4 小时检查，下载完成后点击重启安装。
+原生平台 ZIP 含安装文件、完整修改源码、许可、部署说明和校验值。Android 使用固定签名，支持后续覆盖升级。iOS 和 Apple TV 的 IPA 需要自己的 Mac、Xcode 与 Apple 开发团队签名。macOS 为 arm64 与 x86_64 通用包，当前采用临时签名并需按系统提示批准首次打开。
 
-`update.zip` 用于已有部署，`full.zip` 用于首次部署。第三方软件适用各自协议并通过官方渠道更新。自动选路依据连接前端口与延迟探测，实际串流效果请在 Moonlight 中验收。
+## 功能与要求
+
+- Windows 提供内嵌串流、控制中心、全屏快捷键、画质与声音规则、HDR、自适应码率和屏幕参数恢复。
+- Windows 提供双栏文件管理、双向传输、进度、速率及剩余时间，管理通道使用同账号 Tailscale。
+- 支持独立多屏、临时协助、隐私与失联保护、跨线路恢复、PowerShell 命令会话、TCP 映射和共享批注。详细条件与限制见包内 `FEATURE_GAPS.md`。
+- 可手动启用停止服务和 APP 退出后的后台恢复。
+- 原生跨平台客户端提供配对、串流与输入。移动端增加无线扩展屏入口，电脑端需兼容 Foundation、Zako 驱动和同账号 Tailscale 管理通道。
+- 软件内匿名检查、下载更新，支持完整更新与匹配版本的增量更新，无需 GitHub 登录或仓库邀请。
+
+移动端文件管理、终端、映射、共享批注、临时协助和悬浮控制中心界面，以及无线副屏自动旋转、触控笔压力和多个移动副屏仍待后续开发。Apple 签名要求、硬件条件、支持范围与完整安装步骤以对应发布页和包内文档为准。
