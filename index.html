@@ -311,12 +311,12 @@
 
 <header class="hero">
   <div class="copy">
-    <p class="kicker rv">RemoteApp for Windows</p>
+    <p class="kicker rv">RemoteApp · Windows 与 Android</p>
     <h1 class="rv">连接，<span class="grad">直白一点。</span></h1>
     <p class="sub rv">局域网直连，跨网络打洞直连。画面与文件只在你的设备之间流动，服务器不碰数据，也不做中继。</p>
     <div class="cta rv">
       <a id="DownloadBtn" class="btn" href="https://github.com/shishidedi/remoteapp-releases/releases">免费下载</a>
-      <a class="link" href="#how">了解连接方式</a>
+      <a id="AndroidBtn" class="link" href="https://github.com/shishidedi/remoteapp-releases/releases">Android 版</a>
     </div>
   </div>
   <div class="shotwrap">
@@ -487,7 +487,7 @@
   </details>
   <details class="rv">
     <summary>支持什么系统？<span class="chev"></span></summary>
-    <p>目前是 Windows 优先。安装包自带运行环境与串流组件，选个目录，装完登录即用。</p>
+    <p>Windows 优先；Android 手机、平板与电视有原生客户端，APK 下载直装。Windows 安装包自带运行环境与串流组件，选个目录，装完登录即用。</p>
   </details>
 </section>
 
@@ -504,7 +504,7 @@
   <p class="rv">装好一台，直连另一台。剩下的，交给设备。</p>
   <div class="cta rv">
     <a id="DownloadBtn2" class="btn" href="https://github.com/shishidedi/remoteapp-releases/releases">免费下载 · Windows</a>
-    <a class="link" href="https://github.com/shishidedi/remoteapp-releases/releases">发布记录</a>
+    <a id="AndroidBtn2" class="link" href="https://github.com/shishidedi/remoteapp-releases/releases">Android 版</a>
   </div>
 </section>
 
@@ -592,9 +592,15 @@
       .then(function (rel) {
         var assets = (rel && rel.assets) || [];
         var setup = assets.filter(function (a) { return a.name.slice(-9) === 'setup.exe'; })[0];
-        if (!setup) return;
-        d.getElementById('DownloadBtn').href = setup.browser_download_url;
-        d.getElementById('DownloadBtn2').href = setup.browser_download_url;
+        if (setup) {
+      d.getElementById('DownloadBtn').href = setup.browser_download_url;
+      d.getElementById('DownloadBtn2').href = setup.browser_download_url;
+    }
+    var apk = assets.filter(function (a) { return a.name.endsWith('android-tv.apk'); })[0];
+    if (apk) {
+      d.getElementById('AndroidBtn').href = apk.browser_download_url;
+      d.getElementById('AndroidBtn2').href = apk.browser_download_url;
+    };
       })
       .catch(function () { /* 静默保留兜底地址 */ });
   })();
